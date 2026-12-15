@@ -1,86 +1,74 @@
+<div align="center">
+
 # Bloom Learning Platform
 
-## Production Flutter Architecture for a Portfolio of Subject-Specific Learning Apps
+### One Flutter codebase. 50+ published learning apps.
 
-Bloom Learning Platform is the shared Flutter engineering foundation behind a portfolio of subject-specific educational applications developed and maintained by Bloom Code Studio.
+**Production white-label architecture for a portfolio of subject-specific educational applications**
 
-The platform is designed around a practical product requirement: build, maintain, and release multiple learning applications without repeatedly rebuilding the same application architecture, networking layer, study systems, local storage, monetization infrastructure, and engagement features.
+[![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2B%20Feature--First-2E7D32)](#architecture)
+[![State](https://img.shields.io/badge/State-Provider%20%2F%20MVVM-6A1B9A)](#state-management)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%2F%20Google%20Play-3DDC84?logo=googleplay&logoColor=white)](#portfolio-evidence)
+[![Status](https://img.shields.io/badge/Status-Active%20production-orange)](#project-status)
 
-Instead of maintaining separate codebases for every subject, the platform separates reusable product functionality from subject-specific content, branding, configuration, and store positioning.
+**Muhammad Saad** · Founder & Flutter Developer, **Bloom Code Studio** (Pakistan)
+[GitHub](https://github.com/muhammadsaadbloom)
 
-The result is a feature-first Flutter architecture that can support a portfolio of educational applications while keeping shared engineering logic centralized and maintainable.
-
-**Role:** Founder and Flutter Developer  
-**Development:** Independently designed, developed, maintained, and published  
-**Primary Technology:** Flutter / Dart  
-**Architecture:** Clean Architecture + Feature-First + MVVM-style presentation  
-**State Management:** Provider / ChangeNotifier  
-**Published Portfolio:** 50+ production Android applications  
-**Flagship Portfolio Result:** 1M+ Google Play downloads on a flagship educational application  
-**Repository Purpose:** Engineering case study and portfolio demonstration
+</div>
 
 ---
 
-# At a Glance
+## TL;DR for Recruiters
 
-- 50+ production Android applications published on Google Play
-- 1M+ downloads on a flagship educational application
-- 3+ years of hands-on Flutter development
-- Independently responsible for application development and production maintenance
-- Feature-first Clean Architecture
-- Provider / ChangeNotifier with MVVM-style presentation
-- REST APIs and Dio
-- WordPress REST API integration
-- Firebase services
-- Hive CE and offline-first data handling
-- AI-powered learning features
-- RevenueCat and AdMob
-- Google Play production releases
-- Debugging, maintenance, and iterative product development
+| | |
+|---|---|
+| **What this is** | The engineering case study behind a reusable Flutter platform that powers **50+ production Android learning apps** on Google Play |
+| **Headline result** | A flagship educational app with **1M+ Google Play downloads** and a **4.3-star rating** across thousands of ratings |
+| **My role** | Solo end-to-end ownership: architecture, development, monetization, releases, and production maintenance |
+| **Experience** | **3+ years** of hands-on Flutter development, shipping and maintaining real products |
+| **Core skill on display** | Designing **one maintainable codebase that ships many branded products** — white-label configuration, feature-first Clean Architecture, offline-first data, and production monetization |
+| **Stack** | Flutter · Dart · Provider/MVVM · Dio · WordPress REST · Hive CE · Firebase · RevenueCat · AdMob · gateway-mediated AI |
 
-This repository focuses on the engineering behind the applications rather than presenting the portfolio only as a list of published apps.
+> **A note on this repository:** the production source code is private. This public repo is an **architecture case study** — it documents the design decisions, trade-offs, and lessons behind the platform, with product screenshots below. It intentionally contains no production credentials, backend configuration, or proprietary content.
 
 ---
 
+## Screenshots
+
+Real product screens from the published portfolio:
+
+| | | |
+|:---:|:---:|:---:|
+| ![Bloom learning app screen 1](1.jpg) | ![Bloom learning app screen 2](2.jpg) | ![Bloom learning app screen 3](3.jpg) |
 
 ---
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
-- [The Engineering Problem](#the-engineering-problem)
+- [The Problem](#the-problem)
 - [The Solution](#the-solution)
 - [Portfolio Scale](#portfolio-scale)
 - [My Role and Ownership](#my-role-and-ownership)
+- [Skills This Project Demonstrates](#skills-this-project-demonstrates)
 - [Architecture](#architecture)
-- [Why Feature-First Clean Architecture](#why-feature-first-clean-architecture)
 - [White-Label Configuration](#white-label-configuration)
-- [Application Flow](#application-flow)
 - [Feature Modules](#feature-modules)
-- [Learning System](#learning-system)
-- [Quiz and Practice Engine](#quiz-and-practice-engine)
-- [Flashcards and Spaced Repetition](#flashcards-and-spaced-repetition)
-- [Mistake Tracking](#mistake-tracking)
+- [The Learning System](#the-learning-system)
 - [AI Features](#ai-features)
-- [Networking and API Integration](#networking-and-api-integration)
-- [Offline-First Data Strategy](#offline-first-data-strategy)
-- [Local Persistence](#local-persistence)
+- [Networking and Offline-First Data](#networking-and-offline-first-data)
 - [State Management](#state-management)
-- [Authentication and Security](#authentication-and-security)
 - [Monetization](#monetization)
-- [Notifications and Engagement](#notifications-and-engagement)
-- [Firebase Integration](#firebase-integration)
-- [Theming and Branding](#theming-and-branding)
+- [Notifications, Firebase, and Theming](#notifications-firebase-and-theming)
 - [Project Structure](#project-structure)
-- [Legacy Code and Migration](#legacy-code-and-migration)
-- [Known Technical Debt](#known-technical-debt)
+- [Key Engineering Challenges](#key-engineering-challenges)
+- [Technical Decisions and Trade-offs](#technical-decisions-and-trade-offs)
+- [Production Lessons Learned](#production-lessons-learned)
 - [Testing Strategy](#testing-strategy)
-- [Engineering Conventions](#engineering-conventions)
 - [Production and Release Workflow](#production-and-release-workflow)
-- [Debugging and Performance](#debugging-and-performance)
-- [Engineering Trade-offs](#engineering-trade-offs)
+- [Technical Debt and Migration](#technical-debt-and-migration)
 - [What I Would Improve Next](#what-i-would-improve-next)
-- [Getting Started](#getting-started)
 - [Technology Stack](#technology-stack)
 - [Portfolio Evidence](#portfolio-evidence)
 - [About the Developer](#about-the-developer)
@@ -89,531 +77,111 @@ This repository focuses on the engineering behind the applications rather than p
 
 ---
 
-# Project Overview
+## The Problem
 
-Bloom Learning Platform is a reusable mobile application engine for educational products.
+Building **one** educational app is straightforward. Maintaining **fifty** is a different engineering problem.
 
-The platform provides common infrastructure required by modern learning applications:
+Every subject app needs the same foundations: authentication, content browsing, lessons, quizzes, exam simulation, flashcards, bookmarks, notes, progress tracking, streaks, notifications, offline storage, subscriptions, ads, and analytics. If each app implements those independently:
 
-- Structured educational content
-- Course and lesson navigation
-- Quiz and practice systems
-- Exam simulation
-- AI-assisted learning
-- AI-generated quizzes
-- Smart search
-- Flashcards
-- Spaced repetition
-- Mistake tracking
-- Study planning
-- Progress tracking
-- Streaks
-- XP and daily goals
-- Leaderboards
-- Friends and challenges
-- Bookmarks
-- Notebook functionality
-- Video learning
-- Offline data access
-- Subscription handling
-- In-app purchases
-- Advertising
-- Push notifications
-- Local notifications
-- Firebase services
-- Analytics and crash monitoring
-- Light and dark themes
+- The same bug gets fixed fifty times — or worse, fixed in one app and left broken in the rest
+- Every new feature must be manually recreated per app
+- API or backend changes ripple across dozens of projects
+- Behavior drifts between apps, and users of one product get a worse experience than another
+- Release maintenance cost grows linearly with the portfolio
 
-The important engineering decision is that these capabilities are implemented as reusable platform functionality rather than being independently recreated for every subject.
+The real challenge was never "build a learning app." It was **"build a learning platform that makes each new app mostly configuration and content — not new engineering."**
 
-The subject-specific applications can therefore focus primarily on:
+## The Solution
 
-1. Content
-2. Branding
-3. Configuration
-4. Product positioning
-5. Store metadata
-6. Subject-specific assets
-
-while the underlying application engine remains shared.
-
----
-
-# The Engineering Problem
-
-Building one educational application is relatively straightforward.
-
-Maintaining a portfolio of many applications is a different engineering problem.
-
-If every application has its own implementation of authentication, API calls, quizzes, bookmarks, caching, subscriptions, notifications, AI features, and study systems, the cost of maintenance increases with every new application.
-
-A bug fixed in one application may still exist in several others.
-
-A feature added to one application may need to be manually recreated elsewhere.
-
-A change to the API layer can require changes across multiple projects.
-
-This creates several common problems:
-
-- Duplicated business logic
-- Duplicated UI logic
-- Inconsistent behavior between applications
-- Repeated debugging
-- Slower feature development
-- Higher release-maintenance cost
-- Greater risk of regressions
-- Difficulty keeping applications technically consistent
-
-Bloom was developed to solve that problem through a shared application engine.
-
----
-
-# The Solution
-
-The platform uses a reusable core with a feature-first architecture.
-
-At a high level:
+A **shared application engine** with a strict boundary between reusable engineering and per-product configuration:
 
 ```text
-Shared Engineering
+Shared Engineering (core + feature modules)
         +
-Subject-Specific Configuration
+Subject-Specific Configuration (brand, content source, monetization)
         +
-Subject-Specific Content
+Subject-Specific Content (lessons, quizzes, assets)
         =
-Independent Educational Applications
+An Independent, Publishable Educational App
 ```
 
-The goal is not to make every application identical.
+Each app in the portfolio has its own subject, branding, assets, store listing, and product configuration — while the underlying systems (quiz engine, spaced repetition, mistake tracking, study planning, AI gateway client, offline cache, entitlement handling) are implemented **once** and reused everywhere.
 
-The goal is to make the underlying engineering reusable while allowing each application to have its own:
+The goal is not to make every app identical. The goal is to make the *engineering* reusable so product effort goes into content and positioning, where it creates user value.
 
-- Subject
-- Content
-- Branding
-- Assets
-- Store listing
-- Product configuration
-- Monetization configuration
+## Portfolio Scale
 
-This approach makes it possible to evolve the platform without maintaining a completely separate technical foundation for every educational application.
+Bloom Code Studio has independently developed and published **50+ production Android applications**, primarily in education:
 
----
-
-# Portfolio Scale
-
-Bloom Code Studio has independently developed and published 50+ production Android applications, primarily focused on education and learning.
-
-The portfolio includes applications covering areas such as:
-
-### Nursing and Clinical Education
-
-- Clinical Nursing Skills
-- Pharmacology for Nurses
-- Medical-Surgical Nursing
-- Maternal and Newborn Nursing
-- Nursing Fundamentals
-- Psychology Nursing
-- Other nursing and NCLEX-focused applications
-
-### Business and Economics
-
-- Business Management
-- Business Law and Ethics
-- Business Statistics
-- Economics
-- Startup and Business Planning
-- Workplace Skills
-
-### Science and STEM
-
-- Biology
-- Anatomy and Physiology
-- Chemistry
-- Computer Science
-- Data Science
-- Astronomy
-- Mathematics
-- Algebra and Trigonometry
-- 3D Printing and CAD
-
-### Humanities and Social Sciences
-
-- Philosophy
-- Anthropology
-- Lifespan Development
-- Psychology
-- Other social-science learning products
-
-A flagship educational application has surpassed 1M+ Google Play downloads and has maintained a 4.3-star rating with thousands of ratings.
-
-Store metrics naturally change over time, so current Play Store numbers should be checked directly when evaluating the live applications.
-
----
-
-# My Role and Ownership
-
-I designed and developed the platform independently as part of my work at Bloom Code Studio.
-
-My responsibilities have covered the complete mobile product lifecycle rather than only writing individual Flutter screens.
-
-This includes:
-
-- Product implementation
-- Flutter application architecture
-- UI development
-- State management
-- API integration
-- REST/JSON data handling
-- WordPress REST API integration
-- Firebase integration
-- Local persistence
-- Offline-first behavior
-- AI feature integration
-- Authentication flows
-- Monetization
-- Advertising
-- Push notifications
-- Local notifications
-- Analytics
-- Crash monitoring
-- Debugging
-- Performance improvements
-- Application configuration
-- Google Play releases
-- Store listing management
-- ASO experimentation
-- Production maintenance
-
-This project is representative of production-oriented Flutter development rather than a tutorial application or isolated coding exercise.
-
----
-
-# Engineering Case Study
-
-## From Individual Apps to a Reusable Application Platform
-
-The platform evolved from the practical need to develop multiple educational applications efficiently.
-
-The initial problem was straightforward: each new subject required an application with many of the same capabilities.
-
-A typical educational product needed:
-
-- Content browsing
-- Courses and lessons
-- Quizzes
-- Progress tracking
-- Bookmarks
-- Flashcards
-- Notifications
-- Local storage
-- API integration
-- Firebase services
-- Monetization
-- AI-assisted features
-
-Rebuilding these systems independently for every application would create unnecessary duplication.
-
-The architecture therefore evolved toward a shared application engine where reusable functionality is separated from subject-specific content and configuration.
-
-### Problem
-
-Without a reusable foundation, multiple applications would create:
-
-- Repeated UI implementation
-- Repeated API integration
-- Repeated state-management logic
-- Repeated local-storage implementation
-- Repeated bug fixes
-- Inconsistent feature behavior
-- Higher maintenance cost
-- Slower product iteration
-
-### Architectural Response
-
-The solution was to establish reusable boundaries around:
-
-```text
-Shared Core
-    +
-Reusable Feature Modules
-    +
-Application Configuration
-    +
-Subject-Specific Content
-```
-
-This allows the same engineering foundation to support multiple educational products without requiring the core learning systems to be rewritten for every subject.
-
-### Implementation
-
-The reusable platform contains shared functionality for:
-
-- Educational content
-- Quiz and exam systems
-- AI learning features
-- Flashcards
-- Mistake tracking
-- Study planning
-- Progress
-- Gamification
-- Notifications
-- Monetization
-- Local storage
-- Networking
-- Firebase integration
-
-Application-specific configuration determines the subject, content source, branding, assets, and product-specific values.
-
-### Result
-
-The architecture has been used across a portfolio of 50+ published Android applications.
-
-The portfolio includes applications across nursing, science, mathematics, business, finance, computer science, psychology, philosophy, and other educational categories.
-
-A flagship educational application has surpassed 1M+ Google Play downloads.
-
-The important result is therefore not only the number of applications published, but the ability to maintain a reusable technical foundation across multiple products.
-
----
-
-# Key Engineering Challenges
-
-## Supporting Multiple Products
-
-The largest architectural challenge is avoiding unnecessary duplication while allowing individual applications to remain independently configurable.
-
-The platform addresses this through shared feature modules and centralized application configuration.
-
----
-
-## Managing Remote and Local Data
-
-Educational applications depend on remote content but also need to behave reasonably when connectivity is unavailable.
-
-The data layer therefore combines:
-
-```text
-Remote REST APIs
-        +
-Local Hive Storage
-        +
-Cache-First Access
-```
-
-This introduces additional concerns around stale data, cache updates, loading states, errors, and synchronization.
-
-Those concerns are handled at the data/repository level instead of being duplicated throughout UI code.
-
----
-
-## Integrating AI Features
-
-AI introduces concerns that do not exist in traditional static educational applications.
-
-The platform needs to consider:
-
-- API security
-- Usage limits
-- Request validation
-- Error handling
-- Provider dependencies
-- User experience
-- Cost control
-
-AI requests are therefore designed around an application gateway rather than exposing raw provider credentials inside the Flutter application.
-
----
-
-## Production Debugging
-
-A production application can fail in ways that are not immediately visible from the UI.
-
-Examples include:
-
-- API failures
-- Authentication errors
-- Incorrect cached state
-- Firebase configuration problems
-- Notification issues
-- Release-build differences
-- State-management problems
-- Monetization behavior
-
-The layered architecture provides defined points at which these problems can be investigated.
-
----
-
-## Maintaining a Shared Codebase
-
-A shared engine reduces duplicated development but creates another responsibility: changes to shared functionality can affect multiple applications.
-
-This makes controlled changes, testing, configuration management, and production monitoring important parts of the development process.
-
----
-
-# Technical Decisions
-
-The following decisions describe why major technologies and architectural patterns are used in the current platform.
-
-| Decision | Reason |
+| Category | Example subjects |
 |---|---|
-| Flutter | Cross-platform mobile application development with a shared Dart codebase |
-| Feature-first organization | Keeps related functionality together as the application grows |
-| Clean Architecture | Separates presentation, business rules, and infrastructure |
-| Provider / ChangeNotifier | Lightweight state management for the current architecture |
-| MVVM-style ViewModels | Keeps presentation state and interaction logic outside widgets |
-| Dio | Centralized HTTP and REST communication |
-| WordPress REST API | Practical content-management and content-delivery backend |
-| Hive CE | Local persistence and offline-first data handling |
-| Firebase | Messaging, analytics, crash monitoring, and supporting application services |
-| RevenueCat | Subscription and entitlement management where configured |
-| AdMob | Advertising monetization where configured |
-| Gateway-mediated AI | Keeps provider credentials outside the mobile client and provides a controlled API boundary |
+| **Nursing & Clinical** | Clinical Nursing Skills, Pharmacology for Nurses, Medical-Surgical Nursing, Maternal & Newborn Nursing, Nursing Fundamentals, Psychology Nursing, NCLEX-focused apps |
+| **Business & Economics** | Business Management, Business Law & Ethics, Business Statistics, Economics, Startup & Business Planning, Workplace Skills |
+| **Science & STEM** | Biology, Anatomy & Physiology, Chemistry, Computer Science, Data Science, Astronomy, Mathematics, Algebra & Trigonometry, 3D Printing & CAD |
+| **Humanities & Social Sciences** | Philosophy, Anthropology, Lifespan Development, Psychology, and other social-science products |
 
-These decisions are specific to the requirements and evolution of this project. They are not presented as universally superior choices for every Flutter application.
+A flagship educational application has surpassed **1M+ Google Play downloads** and maintained a **4.3-star rating** with thousands of ratings. Store metrics change over time — current numbers are best verified directly on Google Play.
 
----
+## My Role and Ownership
 
-# Production Lessons Learned
+I designed and built this platform independently at Bloom Code Studio. My responsibility covers the **complete mobile product lifecycle**, not just writing screens:
 
-Developing and maintaining production applications has influenced the architecture in several ways.
+- **Product & architecture** — platform design, feature planning, white-label configuration model
+- **Development** — Flutter UI, state management, API integration, offline-first data layer
+- **Backend integration** — WordPress REST content APIs, Firebase services, AI gateway integration
+- **Monetization** — RevenueCat subscriptions/entitlements, AdMob advertising, free/premium tier design
+- **Engagement** — push/local notifications, streaks, XP, gamification, leaderboards
+- **Quality** — debugging, performance work, crash/analytics monitoring
+- **Release** — Android build configuration, signing, Google Play Console releases, store listings, ASO experimentation
+- **Maintenance** — production fixes, iterative improvements, and long-term codebase evolution
 
-## Production architecture must account for failure
+This is production-oriented Flutter development: the constraints, trade-offs, and technical debt of real shipped products — not a tutorial app.
 
-A mobile application cannot assume that the network, backend, authentication service, or third-party provider will always behave correctly.
+## Skills This Project Demonstrates
 
-Loading, error, empty, cached, and retry states therefore need to be considered during feature development.
-
-## Reusability requires discipline
-
-A shared architecture reduces duplication, but shared code also increases the impact of changes.
-
-Reusable modules need clear boundaries and careful regression testing.
-
-## Offline support adds complexity
-
-Caching improves availability and responsiveness, but introduces questions around:
-
-- Cache freshness
-- Invalidation
-- Synchronization
-- Storage size
-- Conflicting data
-- Error recovery
-
-Offline-first design is therefore a deliberate architectural decision rather than simply adding local storage.
-
-## AI requires backend control
-
-AI features are different from ordinary API integrations because they can involve provider costs, sensitive credentials, rate limits, and unpredictable responses.
-
-A controlled gateway provides a place for validation, authentication, usage restrictions, and provider abstraction.
-
-## Technical debt is part of product evolution
-
-The current codebase contains legacy areas from earlier development stages.
-
-The goal is not to pretend that the project has always been perfectly structured. The goal is to identify technical debt, document it, and migrate it systematically without unnecessarily disrupting production applications.
-
----
-
-# Screenshots and Product Evidence
-
-The repository can include screenshots showing the actual product experience.
-
-Recommended evidence includes:
-
-| Screen | What it demonstrates |
+| Skill area | Evidence in this platform |
 |---|---|
-| Home / Dashboard | Application navigation and learning overview |
-| Quiz | Interactive assessment flow |
-| AI Tutor | AI-assisted learning experience |
-| Flashcards | Study and review functionality |
-| Progress | Learning progress and statistics |
-| Leaderboard | Gamification and engagement |
-| Dark Mode | Shared theming system |
+| **Mobile architecture** | Feature-first Clean Architecture (`data` / `domain` / `presentation` per feature) with a shared `core/` for cross-cutting concerns |
+| **White-label / multi-product engineering** | One engine, per-app configuration contract; no subject-specific branching in feature code |
+| **State management** | Provider + `ChangeNotifier` with MVVM-style ViewModels; scoped `Consumer`/`Selector` to limit rebuilds |
+| **API integration** | Dio-based networking layer; WordPress REST as a content backend, isolated behind repository contracts |
+| **Offline-first design** | Hive CE persistence and cache-first data access with deliberate freshness/invalidation handling |
+| **AI integration** | Gateway-mediated AI tutor, AI quiz generation, and smart search — no provider secrets in the client |
+| **Monetization** | RevenueCat subscriptions and entitlements, AdMob ads, free/premium usage limits |
+| **Firebase** | Cloud Messaging, Crashlytics, Analytics, Authentication |
+| **Engagement systems** | Streaks, XP, daily goals, achievements, leaderboards, friends/challenges, study plans |
+| **Learning science features** | SM-2-style spaced repetition, mistake tracking, weak-area analysis, exam simulation |
+| **Production operations** | Google Play releases, signing, store management, crash monitoring, iterative maintenance across 50+ apps |
+| **Engineering judgment** | Documented trade-offs, known technical debt, and a migration path — see below |
 
-Where appropriate, live Google Play listings can also be linked from the repository so recruiters and developers can verify the published applications directly.
+## Architecture
 
----
+Bloom follows **feature-first Clean Architecture** with MVVM-style presentation. Dependencies point inward: presentation depends on domain abstractions; data implements domain contracts; widgets never call APIs or storage directly.
 
-# Architecture
+```mermaid
+flowchart TD
+    UI["Presentation<br/>(widgets, screens)"] --> VM["ViewModel / Provider<br/>(ChangeNotifier)"]
+    VM --> UC["Domain<br/>(entities, use cases, repository contracts)"]
+    UC --> REPO["Repository implementation"]
+    REPO --> CACHE["Local data<br/>Hive CE cache"]
+    REPO --> NET["Remote data<br/>Dio / REST"]
+    NET --> API["Backend APIs<br/>WordPress REST · AI gateway · Firebase"]
 
-Bloom follows a feature-first Clean Architecture approach.
-
-At a high level:
-
-```text
-Presentation
-     |
-     v
-ViewModel / Provider
-     |
-     v
-Domain
-     |
-     v
-Repository Contract
-     |
-     v
-Data
-     |
-     +------------------+
-     |                  |
-     v                  v
-Remote Data         Local Data
-Dio / REST          Hive CE
-     |
-     v
-Backend / APIs
+    CORE["Shared core<br/>network · storage · security · theme<br/>notifications · monetization · widgets"]
+    CORE -.-> UI
+    CORE -.-> REPO
 ```
 
-Cross-cutting services are centralized under the shared core:
+### Why feature-first?
 
-```text
-                 +----------------------+
-                 |      Shared Core     |
-                 +----------------------+
-                    |    |    |    |
-                    v    v    v    v
-                 Network Storage Security
-                    |          |
-                    v          v
-              Configuration  Gateway
-                    |
-                    v
-              Monetization
-```
-
----
-
-# Why Feature-First Clean Architecture
-
-The main reason for choosing this architecture is scale.
-
-A traditional project structure organized primarily by technical type can quickly become difficult to navigate:
-
-```text
-screens/
-models/
-services/
-providers/
-repositories/
-widgets/
-utils/
-```
-
-As the application grows, files belonging to one feature become distributed across many directories.
-
-Bloom instead groups feature-specific implementation together:
+A structure organized by technical type (`screens/`, `models/`, `services/`, `providers/`, `utils/`) scatters one feature across the whole tree as the app grows. Bloom groups each feature together:
 
 ```text
 features/
     quiz/
-        data/
-        domain/
-        presentation/
+        data/            # API models, repository implementation
+        domain/          # entities, contracts, business rules
+        presentation/    # screens, widgets, ViewModels
 
     flashcards/
         data/
@@ -626,28 +194,38 @@ features/
         presentation/
 ```
 
-This provides several advantages:
+Benefits at portfolio scale:
 
-- Feature ownership is easier to understand
-- Business logic remains separated from UI
-- Data implementation can change without rewriting presentation
-- Features are easier to test independently
-- New functionality has a predictable location
-- The codebase becomes easier to navigate as functionality grows
+- Feature ownership is obvious; new functionality has a predictable home
+- Business logic stays separated from UI and is independently testable
+- Data implementations can change without rewriting presentation
+- The shared `core/` holds only genuinely cross-cutting infrastructure
 
-The shared `core/` directory contains functionality that is genuinely cross-cutting rather than feature-specific.
+### Application flow
 
----
+A typical content request:
 
-# White-Label Configuration
+```text
+User opens a lesson
+  → Presentation widget
+  → Provider / ViewModel
+  → Domain use case
+  → Repository contract
+  → Repository implementation
+      ├─ Hive cache (hit → return immediately)
+      └─ Remote API (Dio → WordPress REST → JSON → cache update)
+  → Domain result
+  → ViewModel state
+  → UI (loading / content / empty / error / cached states)
+```
 
-One of the most important parts of the platform is separating application configuration from feature implementation.
+The same pattern serves content, quizzes, study tools, and every other data-driven feature — which is exactly what makes the platform reusable.
 
-A subject-specific application should not require rewriting shared feature code simply because the subject changes.
+## White-Label Configuration
 
-Configuration therefore acts as the boundary between the reusable engine and an individual product.
+The most important design boundary in the platform: **configuration separates the reusable engine from an individual product.** A new subject app must not require rewriting shared feature code.
 
-A simplified representation is:
+A simplified representation of the configuration contract:
 
 ```dart
 final class AppConfig {
@@ -657,10 +235,10 @@ final class AppConfig {
     required this.assetFolder,
     required this.contentHost,
     required this.rootCategoryId,
-    required this.revenueCatApiKey,
-    required this.admobAppId,
     required this.privacyPolicyUrl,
     required this.termsOfServiceUrl,
+    // Monetization identifiers are supplied per app
+    // through build configuration, never hardcoded in features.
   });
 
   final String appId;
@@ -668,572 +246,152 @@ final class AppConfig {
   final String assetFolder;
   final String contentHost;
   final int rootCategoryId;
-
-  final String revenueCatApiKey;
-  final String admobAppId;
-
   final String privacyPolicyUrl;
   final String termsOfServiceUrl;
 }
 ```
 
-The actual implementation contains additional application-specific configuration.
-
-The important design principle is:
+The dependency direction is deliberate:
 
 ```text
-Feature Code
-    |
-    v
-Configuration Contract
-    |
-    v
-Current Application
+Feature Code  →  Configuration Contract  →  Current Application
 ```
 
-rather than:
+and never:
 
 ```text
-Feature Code
-    |
-    +--> Biology
-    +--> Nursing
-    +--> Finance
-    +--> Psychology
-    +--> Computer Science
+Feature Code  →  if (biology) … else if (nursing) … else if (finance) …
 ```
 
-This prevents subject-specific branching from spreading throughout the codebase.
+Subject-specific branching inside shared features is how white-label codebases rot. Configuration — plus content and branding — is the only thing that changes between products.
 
----
+**Build-time values:** sensitive or environment-specific values are supplied through build configuration (for example `--dart-define`) rather than embedded in feature code. Production configuration is intentionally excluded from this public case study; a public repository should never contain private credentials, signing material, or backend secrets.
 
-# Configuration and Build-Time Values
+## Feature Modules
 
-Sensitive or environment-specific values are supplied through build configuration rather than being embedded directly in feature implementation.
-
-For example:
-
-```bash
-flutter build appbundle \
-  --dart-define=REVENUECAT_KEY=... \
-  --dart-define=ADMOB_APP_ID=...
-```
-
-The exact production configuration is intentionally excluded from this public case study.
-
-The repository should never contain private provider credentials, production secrets, or private backend configuration.
-
----
-
-# Application Flow
-
-A typical content request follows this general path:
-
-```text
-User opens a lesson
-        |
-        v
-Presentation Widget
-        |
-        v
-Provider / ViewModel
-        |
-        v
-Domain Use Case
-        |
-        v
-Repository Contract
-        |
-        v
-Repository Implementation
-        |
-        +--------------------+
-        |                    |
-        v                    v
-    Hive Cache          Remote API
-                             |
-                             v
-                       WordPress REST
-                             |
-                             v
-                        JSON Response
-                             |
-                             v
-                       Cache Update
-                             |
-                             v
-                      Domain Result
-                             |
-                             v
-                     ViewModel State
-                             |
-                             v
-                            UI
-```
-
-The same general pattern is used across content, quizzes, study tools, and other data-driven features.
-
----
-
-# Feature Modules
-
-The platform is organized around product capabilities.
+The platform is organized around product capabilities. Each module is reusable across the portfolio; the exact combination enabled varies per app configuration.
 
 | Module | Purpose |
 |---|---|
-| Educational Content | Courses, lessons, structured learning material |
-| Quiz Engine | Practice questions and answer evaluation |
-| Exam Simulator | Exam-style practice and timed sessions |
-| AI Tutor | Interactive subject-focused learning assistance |
-| AI Quiz Generator | AI-assisted question generation |
+| Educational Content | Structured courses, lessons, and learning material |
+| Quiz Engine | Practice questions, answer evaluation, scoring |
+| Exam Simulator | Timed, exam-style practice sessions |
+| AI Tutor | Interactive, subject-aware learning assistance |
+| AI Quiz Generator | AI-assisted question generation with usage limits |
 | Smart Search | Search across available learning content |
-| Flashcards | Review and spaced repetition |
-| Mistakes | Track incorrect answers and weak areas |
+| Flashcards | Review with SM-2-style spaced repetition |
+| Mistakes | Incorrect-answer tracking and weak-area identification |
 | Study Plan | Structured study recommendations and progress |
 | Notebook | Personal learning notes |
-| Mastery | Progress and learning performance |
-| Streaks | Daily learning consistency |
-| Gamification | XP, goals, rewards and engagement |
-| Leaderboards | Competitive progress tracking |
-| Friends | Social learning features |
-| Daily Goals | Daily learning targets |
-| Notifications | Local and server-driven notifications |
-| Monetization | Subscriptions, purchases and entitlements |
-| Analytics | Product and technical analytics |
-| Video Learning | Video-based learning experiences |
-| Visual Learning | Visual educational content |
+| Bookmarks | Saved lessons and content |
+| Mastery | Progress and learning-performance insight |
+| Streaks & Daily Goals | Daily learning consistency |
+| Gamification | XP, rewards, achievements, engagement loops |
+| Leaderboards & Friends | Competitive and social learning |
+| Video & Visual Learning | Video-based and visual educational content |
+| Notifications | Local reminders and server-driven push |
+| Monetization | Subscriptions, purchases, entitlements, ads |
+| Analytics | Product and technical measurement |
 | Onboarding | New-user application flow |
 
-The exact combination of modules can vary between applications depending on product configuration.
+## The Learning System
 
----
-
-# Learning System
-
-The platform is designed around a repeated learning cycle:
+Features are connected into one learning loop rather than existing as isolated screens:
 
 ```text
-LEARN
-  ↓
-PRACTICE
-  ↓
-MAKE MISTAKES
-  ↓
-ANALYZE
-  ↓
-IDENTIFY WEAK AREAS
-  ↓
-REVIEW
-  ↓
-PRACTICE AGAIN
-  ↓
-IMPROVE
+LEARN → PRACTICE → MAKE MISTAKES → ANALYZE → IDENTIFY WEAK AREAS
+      → REVIEW (flashcards / mnemonics / notes) → PRACTICE AGAIN → IMPROVE
 ```
 
-This is implemented through several connected systems rather than treating quizzes as an isolated feature.
+- **Quiz & exam engine** — question presentation, answer evaluation, scoring, completion, and mistake recording. The same engine serves Biology, Nursing, Pharmacology, Accounting, Computer Science, Psychology, Mathematics, and more, because content changes without rewriting presentation or business logic.
+- **Flashcards & spaced repetition** — SM-2-style scheduling decides when an item is due for review; state persists locally between sessions so progress survives app restarts and offline use.
+- **Mistake tracking** — incorrect answers are treated as learning data: they feed review queues, weak-topic detection, and study planning instead of merely lowering a score.
+- **Study planning & mastery** — progress, weak areas, and scheduled review combine into a "what should I study next?" answer.
+- **Consistency systems** — streaks, daily goals, XP, and achievements reward genuine study activity and bring learners back.
 
-For example, an incorrect quiz answer can contribute to a user's mistake history, which can then influence review and future study behavior.
+## AI Features
 
-This connects assessment with revision instead of treating the quiz system as a standalone component.
+AI is integrated into the learning experience — tutor, study assistant, quiz generation, smart search — rather than bolted on as a generic chatbot screen.
 
----
+The critical design decision: **the client never holds raw AI provider credentials.** Requests flow through a controlled application gateway:
 
-# Quiz and Practice Engine
+```mermaid
+flowchart LR
+    APP["Flutter app"] -->|"authenticated request"| GW["Backend / AI gateway<br/>auth · rate limits · validation<br/>usage quotas · provider abstraction"]
+    GW --> AI["AI provider"]
+    AI --> GW
+    GW -->|"validated response"| APP
+```
 
-The quiz system supports structured practice and exam-style learning.
+This gives the platform a single place for authentication, authorization, rate limiting, cost control, request validation, and provider swapping — concerns that do not exist in static-content apps and must not be handled inside a mobile client.
 
-Core responsibilities include:
+## Networking and Offline-First Data
 
-- Question presentation
-- Answer selection
-- Correctness evaluation
-- Score calculation
-- Progress tracking
-- Quiz completion
-- Mistake recording
-- Review behavior
-- Exam simulation
+**Networking** uses Dio behind a centralized layer: HTTP configuration, authentication handling, error mapping, and connectivity-aware behavior live in one place. Features depend on repository contracts, never on Dio directly — so backend specifics (including WordPress REST conventions) cannot leak into UI code.
 
-The engine is designed so that question content can change without rewriting quiz presentation and business logic.
-
-This is particularly important for a portfolio where the same engine can serve:
+**Offline-first** is an architectural decision, not an afterthought. Educational apps must remain useful on unreliable connections:
 
 ```text
-Biology
-Nursing
-Pharmacology
-Accounting
-Computer Science
-Psychology
-Mathematics
-and other subjects
+Request data
+  → Check Hive cache
+      ├─ Found   → return cached data (fast, offline-safe)
+      └─ Missing → request API → save to cache → return data
 ```
 
----
+Local persistence (Hive CE) covers bookmarks, flashcard records, mistake history, streak state, completed lessons, notebook entries, notification preferences, and cached content. Cache freshness, invalidation, storage size, and conflict handling are treated as data-layer responsibilities — handled once, correctly, instead of being duplicated across screens.
 
-# Flashcards and Spaced Repetition
+## State Management
 
-The platform includes flashcard-based study functionality with spaced-repetition behavior.
-
-The implementation uses SM-2-style scheduling concepts to determine when a learning item should be reviewed.
-
-The general lifecycle is:
+Provider + `ChangeNotifier`, organized as MVVM-style ViewModels:
 
 ```text
-New Card
-   ↓
-First Review
-   ↓
-Recall Result
-   ↓
-Interval Calculation
-   ↓
-Next Review
-   ↓
-Repeated Reviews
-   ↓
-Longer Intervals
+Widget → Consumer / Selector → ViewModel → Use Case → Repository
 ```
 
-Flashcard state is persisted locally so that review progress remains available between sessions.
+- Scoped consumers and selectors limit unnecessary rebuilds in a large shared codebase
+- Presentation state and interaction logic live outside widgets
+- Business rules live in domain code, where they are testable without a UI
 
----
+**Why Provider here?** It provides a lightweight dependency and state model while the architecture already separates presentation, domain, and data. That is a decision for *this* codebase — not a claim that Provider is universally superior to Riverpod or BLoC. The principle that matters is keeping state management behind clear presentation boundaries so business logic never couples directly to widgets.
 
-# Mistake Tracking
+## Monetization
 
-Incorrect answers are treated as useful learning data rather than simply reducing a quiz score.
+The platform supports free and premium tiers across the portfolio:
 
-The mistake system maintains records that can be used for:
-
-- Reviewing incorrect questions
-- Identifying weak topics
-- Revisiting difficult material
-- Supporting study planning
-- Measuring improvement
-
-This connects assessment with revision instead of treating the quiz system as a standalone component.
-
----
-
-# AI Features
-
-AI functionality is integrated into the learning experience rather than being implemented as an isolated chatbot screen.
-
-Depending on the application configuration, AI functionality can include:
-
-- AI Tutor
-- AI Study Assistant
-- AI Quiz Generator
-- Smart Search
-- Subject-aware learning assistance
-
-The AI layer is designed around controlled application flows rather than exposing raw provider functionality directly to the client.
-
-A simplified flow is:
-
-```text
-Flutter Application
-        |
-        v
-Authenticated Request
-        |
-        v
-Backend / Gateway
-        |
-        v
-AI Provider
-        |
-        v
-Validated Response
-        |
-        v
-Flutter Application
-```
-
-The client application does not need to contain raw AI provider secrets.
-
-This architecture also provides a place to apply:
-
-- Authentication
-- Authorization
-- Rate limiting
-- Request validation
-- Usage limits
-- Provider abstraction
-- Monitoring
-
----
-
-# Networking and API Integration
-
-The networking layer uses Dio for HTTP communication.
-
-The application integrates with REST-based backend services, including WordPress REST APIs and supporting infrastructure.
-
-The networking layer centralizes common behavior such as:
-
-- HTTP configuration
-- Request handling
-- Response processing
-- Authentication
-- Error handling
-- Caching behavior
-- Connectivity-aware behavior
-
-The goal is to prevent individual screens and widgets from becoming responsible for API implementation details.
-
-A typical feature therefore depends on a repository rather than directly calling Dio from a widget.
-
----
-
-# Offline-First Data Strategy
-
-Educational applications need to remain useful when connectivity is unreliable.
-
-Bloom uses local persistence through Hive CE for structured application data and cache storage.
-
-The general strategy is:
-
-```text
-Request Data
-     |
-     v
-Check Local Cache
-     |
-   +---+---+
-   |       |
- Found   Missing
-   |       |
-   v       v
-Return   Request API
-         |
-         v
-      Save Cache
-         |
-         v
-      Return Data
-```
-
-This approach provides several benefits:
-
-- Faster repeat access
-- Reduced network requests
-- Better behavior on unreliable connections
-- Persistence between sessions
-- Improved perceived application performance
-
-Offline functionality is treated as part of the data architecture rather than as an afterthought.
-
----
-
-# Local Persistence
-
-The platform stores several categories of user and application state locally.
-
-Examples include:
-
-- Bookmarks
-- Flashcard records
-- Mistake records
-- Streak state
-- Completed lessons
-- Notification preferences
-- Notebook entries
-- Cached content
-- Other structured learning state
-
-Hive adapters and generated files are produced through code generation.
-
-Generated files should not be manually edited.
-
----
-
-# State Management
-
-Provider and `ChangeNotifier` are used as the primary state-management approach in the current platform.
-
-The implementation follows a ViewModel-oriented pattern.
-
-A simplified flow is:
-
-```text
-Widget
-  ↓
-Consumer / Selector
-  ↓
-ViewModel
-  ↓
-Use Case
-  ↓
-Repository
-```
-
-The platform uses scoped consumers and selectors where appropriate to reduce unnecessary widget rebuilds.
-
-The objective is to keep state ownership understandable and predictable across a large shared codebase.
-
----
-
-# Why Provider in This Codebase
-
-Provider was selected for the current platform because it provides a relatively lightweight dependency and state-management model while the architecture already separates presentation, domain, and data responsibilities.
-
-The decision is specific to this codebase.
-
-It is not a claim that Provider is universally better than Riverpod or BLoC.
-
-As the architecture evolves, state-management patterns can be evaluated based on:
-
-- Feature complexity
-- Team size
-- Testability
-- Event-driven requirements
-- Maintainability
-- Dependency management
-- Migration cost
-
-The important architectural principle is keeping state management behind clear presentation boundaries rather than coupling business logic directly to widgets.
-
----
-
-# Authentication and Security
-
-Security-sensitive responsibilities are kept outside individual feature widgets.
-
-The platform uses secure local storage where appropriate for sensitive application values.
-
-AI provider credentials are not intended to be shipped directly inside the mobile client.
-
-Production systems should keep provider secrets on controlled server infrastructure and expose only the application-level API required by the client.
-
-Build-time configuration is used for environment-specific values where appropriate.
-
-Public repositories should never contain:
-
-- Private API keys
-- Private access tokens
-- Production credentials
-- Service-account files
-- Signing credentials
-- Private backend configuration
-
----
-
-# Monetization
-
-The platform supports a combination of free and paid functionality.
-
-The monetization layer can include:
-
-- Subscriptions
-- One-time purchases
-- Free-tier usage limits
-- Advertisements
-- Premium entitlements
-
-RevenueCat is used for subscription and entitlement management where configured.
-
-Ad monetization is integrated through the advertising layer.
-
-The application architecture keeps monetization concerns separate from core educational functionality so that study features do not need to know the implementation details of the billing provider.
-
----
-
-# Subscription Model
-
-A simplified product model can be represented as:
-
-| Capability | Free Tier | Premium Tier |
+| Capability | Free tier | Premium tier |
 |---|---|---|
-| Core learning content | Available with limits depending on app | Expanded access |
-| AI functionality | Usage limits | Higher or expanded access |
-| Exams | Usage limits depending on configuration | Expanded access |
+| Core learning content | Available, with per-app limits | Expanded access |
+| AI functionality | Usage limits | Higher / expanded access |
+| Exams & study tools | Usage limits per configuration | Expanded access |
 | Advertising | Enabled | Removed where configured |
-| Study tools | Available with limits depending on configuration | Expanded access |
 | Additional premium features | Limited | Available |
 
-Exact pricing and entitlements are configured per product and are resolved through the monetization system rather than hardcoded into UI widgets.
+- **RevenueCat** manages subscriptions and entitlements where configured; pricing and entitlements resolve through the monetization system, never hardcoded into widgets
+- **AdMob** provides advertising monetization in the free tier
+- Monetization concerns are isolated from educational features — study code does not know billing-provider details, which keeps both sides maintainable across 50+ products
 
----
+## Notifications, Firebase, and Theming
 
-# Notifications and Engagement
+- **Notifications** — local reminders (learning, streaks, daily goals, study prompts) plus Firebase Cloud Messaging for server-driven announcements and re-engagement, integrated with user preferences and per-app configuration
+- **Firebase** — Cloud Messaging, Crashlytics, Analytics, and Authentication used as infrastructure components, kept out of presentation widgets
+- **Security posture** — secure local storage for sensitive values, AI credentials held server-side behind the gateway, build-time configuration for environment values, and a hard rule that public repositories contain no private keys, tokens, service-account files, or signing credentials
+- **Theming & branding** — centralized light/dark themes, colors, typography, and reusable components; each subject app applies its own visual identity on shared UI infrastructure
 
-The platform uses both local notifications and Firebase Cloud Messaging.
+## Project Structure
 
-Local notifications can support:
-
-- Learning reminders
-- Streak reminders
-- Daily goals
-- Study prompts
-
-FCM can support server-driven communication such as:
-
-- Announcements
-- Re-engagement
-- Product updates
-- Other configured push campaigns
-
-Notification behavior is integrated with user preferences and application configuration.
-
----
-
-# Firebase Integration
-
-Firebase is used where appropriate for production application services.
-
-The platform can integrate services including:
-
-- Firebase Cloud Messaging
-- Firebase Crashlytics
-- Firebase Analytics
-- Firebase Authentication
-- Firebase Firestore
-
-Firebase is used as an infrastructure component rather than allowing Firebase-specific code to spread throughout presentation widgets.
-
----
-
-# Theming and Branding
-
-Because the platform supports multiple applications, visual identity needs to be configurable without duplicating the application architecture.
-
-Shared theming provides:
-
-- Light mode
-- Dark mode
-- Centralized colors
-- Typography
-- Reusable UI components
-- Consistent spacing and visual behavior
-
-Subject-specific applications can then provide their own visual identity while reusing the underlying UI infrastructure.
-
----
-
-# Project Structure
-
-The current project follows a feature-first structure under `lib/src`.
-
-A simplified representation is:
+Simplified representation of the production codebase layout:
 
 ```text
 lib/
 ├── firebase_options.dart
-├── hive_registrar.g.dart
+├── hive_registrar.g.dart          # generated — never hand-edited
 │
-├── model/
-│   └── legacy/shared models
-│
-├── in-app purchase/
-│   └── legacy purchase implementation
-│
-├── utils/
-│   └── legacy utilities
+├── model/                         # legacy shared models (migrating)
+├── in-app purchase/               # legacy purchase module (migrating)
+├── utils/                         # legacy utilities (migrating)
 │
 └── src/
-    │
-    ├── core/
+    ├── core/                      # genuinely cross-cutting infrastructure
     │   ├── monetization/
     │   ├── network/
     │   ├── security/
@@ -1244,618 +402,174 @@ lib/
     │   ├── utils/
     │   └── widgets/
     │
-    └── features/
-        ├── ai/
-        ├── ai_tutor/
-        ├── ai_history/
-        ├── quiz/
-        ├── quiz_engine/
-        ├── exam_simulator/
-        ├── flashcards/
-        ├── mistakes/
-        ├── notebook/
-        ├── mastery/
-        ├── streak/
-        ├── gamification/
-        ├── leaderboards/
-        ├── daily_goals/
-        ├── friends/
-        ├── engagement/
-        ├── retention/
-        ├── educational_content/
-        ├── smart_search/
-        ├── smart_study_plan/
-        ├── monetization/
-        ├── notifications/
-        ├── onboarding/
-        ├── analytics/
-        ├── cosmetics/
-        ├── discord/
-        ├── video_companion/
-        └── visual_learning/
+    └── features/                  # one folder per product capability
+        ├── ai/            ├── ai_tutor/       ├── ai_history/
+        ├── quiz/          ├── quiz_engine/    ├── exam_simulator/
+        ├── flashcards/    ├── mistakes/       ├── notebook/
+        ├── mastery/       ├── streak/         ├── gamification/
+        ├── leaderboards/  ├── daily_goals/    ├── friends/
+        ├── engagement/    ├── retention/      ├── educational_content/
+        ├── smart_search/  ├── smart_study_plan/
+        ├── monetization/  ├── notifications/  ├── onboarding/
+        ├── analytics/     ├── cosmetics/      ├── discord/
+        ├── video_companion/ └── visual_learning/
 ```
 
-Individual features are progressively organized around:
+Each feature is progressively organized as `data/` + `domain/` + `presentation/` — the required direction for all new development.
 
-```text
-feature/
-├── data/
-├── domain/
-└── presentation/
-```
+## Key Engineering Challenges
 
-This is the direction for new development.
+**Supporting many products from one engine.** The central tension: maximize reuse without forcing every app to be identical. Solved through shared feature modules plus a strict configuration contract — and the discipline to refuse subject-specific branches in shared code.
 
----
+**Remote + local data.** Content is remote; learning must work offline. Cache-first access introduces stale data, invalidation, and synchronization questions, handled at the repository level instead of in UI code.
 
-# Legacy Code and Migration
+**AI integration.** Provider costs, credential security, rate limits, and unpredictable responses require backend control — hence the gateway architecture rather than direct client-to-provider calls.
 
-The repository contains legacy areas from earlier stages of development.
+**Production debugging at scale.** API failures, auth errors, stale cache, Firebase misconfiguration, notification issues, release-build differences, and monetization behavior must be diagnosable across a portfolio. Layered architecture provides defined investigation points: UI → ViewModel state → domain result → repository → cache → network → backend.
 
-These include:
+**Shared-codebase responsibility.** Reuse cuts duplication but raises the blast radius of every change. Controlled changes, regression awareness, configuration discipline, and production monitoring are part of the process, not optional extras.
 
-```text
-lib/model/
-lib/in-app purchase/
-lib/utils/
-```
+## Technical Decisions and Trade-offs
 
-They are documented rather than hidden.
+Architecture is a set of trade-offs, not a set of universally correct rules:
 
-The project is being progressively migrated toward:
+| Decision | Why here | Trade-off accepted |
+|---|---|---|
+| **Flutter** | One Dart codebase across the portfolio | Platform-specific behavior still needs care |
+| **Feature-first Clean Architecture** | Scales with product count and feature count | More upfront structure per feature |
+| **Provider / ChangeNotifier** | Lightweight; fits existing layering | Complex async flows need ViewModel discipline |
+| **Dio** | Centralized HTTP, interceptors, error handling | Another dependency to keep current |
+| **WordPress REST content backend** | Practical CMS workflow for a large educational catalog | Not a purpose-built learning backend — isolated behind data contracts |
+| **Hive CE** | Fast local persistence, offline-first behavior | Sync/invalidation complexity must be managed |
+| **Firebase** | Messaging, crash reporting, analytics, auth | Vendor coupling, contained in infrastructure layer |
+| **RevenueCat + AdMob** | Proven subscription/ad infrastructure | Per-app configuration must stay disciplined |
+| **Gateway-mediated AI** | Credential security, quotas, cost control | Extra backend hop to operate |
 
-```text
-lib/src/core/
-lib/src/features/
-```
+## Production Lessons Learned
 
-New functionality should follow the feature-first structure rather than extending legacy locations.
+- **Production architecture must account for failure.** Network, backend, auth, and third-party providers will misbehave. Loading, error, empty, cached, and retry states are designed into features from the start.
+- **Reusability requires discipline.** Shared modules need clear boundaries and careful regression thinking; otherwise reuse becomes coupling.
+- **Offline support adds complexity.** Freshness, invalidation, synchronization, storage size, and error recovery are real design work — not a checkbox.
+- **AI requires backend control.** Costs, credentials, rate limits, and response validation belong behind a gateway.
+- **Technical debt is part of product evolution.** The codebase has legacy areas from earlier stages. The professional move is to document them and migrate systematically without destabilizing production apps — see below.
 
-Documenting migration boundaries provides a more accurate picture of a production codebase than presenting it as if it had always been perfectly structured.
+## Testing Strategy
 
----
+Testing focuses on business logic and high-risk behavior, where defects hurt most:
 
-# Known Technical Debt
-
-Current technical debt includes:
-
-- Legacy top-level model locations
-- Legacy utility locations
-- An older in-app purchase module
-- Migration toward the feature-first structure
-- Historical naming conventions that should be normalized
-- Generated code that must remain synchronized with Hive models
-
-One example is the historical directory:
-
-```text
-in-app purchase/
-```
-
-The space in the directory name is not desirable for a modern Dart project structure and is a candidate for migration to:
-
-```text
-in_app_purchase/
-```
-
-This debt is known, documented, and part of an ongoing refactoring process.
-
----
-
-# Testing Strategy
-
-Testing is focused on business logic and high-risk application behavior.
-
-The highest-value test targets include:
-
-- Quiz scoring
-- Study logic
-- Flashcard scheduling
-- Mistake tracking
-- Entitlement behavior
-- Usage limits
-- Repository behavior
-- Data transformations
+- Quiz scoring and exam rules
+- Flashcard scheduling (spaced repetition intervals)
+- Mistake tracking and weak-area logic
+- Entitlement behavior and usage limits
+- Repository behavior and data transformations
 - Critical state transitions
 
-Widget tests are particularly useful for interaction-heavy and rebuild-sensitive areas such as:
+Widget tests target interaction-heavy, rebuild-sensitive areas (quiz flows, streak displays, state-dependent learning screens). The long-term direction: as much logic as practical in testable Dart code, as little as possible embedded in widgets. Increasing automated coverage is an explicit roadmap item.
 
-- Quiz flows
-- Streak displays
-- Critical learning screens
-- State-dependent UI
+**Engineering conventions** enforced across the codebase: feature-first organization, inward dependency direction, strong typing over `dynamic`, `const` wherever practical, disciplined resource cleanup (`dispose`, subscription cancellation), and offline-aware feature design (cache, loading, empty, failure, retry states considered up front).
 
-The long-term goal is to keep as much business logic as practical in testable Dart code rather than embedding rules directly inside widgets.
-
----
-
-# Engineering Conventions
-
-The project follows several conventions.
-
-## Feature-first organization
-
-New functionality belongs under:
+## Production and Release Workflow
 
 ```text
-lib/src/features/<feature_name>/
+Development → Local testing → API / Firebase validation → Release build
+→ Internal validation → Google Play Console → Production release
+→ Crash & analytics monitoring → Fixes and iteration
 ```
 
-with appropriate:
+Production ownership includes Android build configuration, application IDs, release signing, store requirements, privacy compliance, monetization configuration, Firebase configuration, and Play Console release management — repeated reliably across a 50+ app portfolio.
 
-```text
-data/
-domain/
-presentation/
-```
+## Technical Debt and Migration
 
-boundaries.
+Documented honestly, because a real production codebase is never perfectly structured from day one:
 
-## Dependency direction
+- Legacy top-level locations (`lib/model/`, `lib/utils/`, an older `lib/in-app purchase/` module — including a directory name with a space, a known rename candidate)
+- Ongoing migration toward `lib/src/core/` + `lib/src/features/`
+- Historical naming conventions being normalized
+- Generated Hive adapters that must stay synchronized with models (regenerated via `build_runner`, never hand-edited)
 
-Presentation should depend on domain abstractions.
+New functionality follows the feature-first structure rather than extending legacy locations. Documenting migration boundaries gives a more accurate picture of production engineering than pretending the project was always perfectly organized.
 
-Data implementations should implement domain contracts.
+## What I Would Improve Next
 
-Avoid direct presentation-to-data coupling.
+Evaluated against product requirements, not architectural fashion:
 
-## Strong typing
+- Complete the legacy-to-feature-first migration
+- Increase automated test coverage, especially around high-risk logic
+- Strengthen dependency injection and error/result modeling
+- Improve CI/CD automation and observability
+- Refine offline synchronization
+- Sharpen modularity between shared and product-specific code
+- Re-evaluate state-management patterns as feature complexity grows
 
-Prefer explicit types over unnecessary `dynamic`.
-
-Use structured result types where appropriate rather than allowing exceptions and loosely typed values to cross every architectural boundary.
-
-## Const usage
-
-Use `const` constructors, widgets, and values wherever practical.
-
-This improves widget immutability and can reduce unnecessary rebuild work.
-
-## Resource cleanup
-
-Controllers, subscriptions, listeners, streams, and other disposable resources should be cleaned up appropriately.
-
-```dart
-@override
-void dispose() {
-  controller.dispose();
-  subscription?.cancel();
-  super.dispose();
-}
-```
-
-## Offline awareness
-
-New data-driven features should consider:
-
-- Cache behavior
-- Loading states
-- Empty states
-- Network failures
-- Previously cached data
-- Retry behavior
-
-Offline behavior should be deliberate rather than accidental.
-
----
-
-# Production and Release Workflow
-
-The applications are developed with production distribution in mind.
-
-The general release lifecycle is:
-
-```text
-Development
-    ↓
-Local Testing
-    ↓
-API / Firebase Testing
-    ↓
-Release Build
-    ↓
-Internal Validation
-    ↓
-Google Play Console
-    ↓
-Production Release
-    ↓
-Crash / Analytics Monitoring
-    ↓
-Bug Fixes and Iteration
-```
-
-Production ownership includes more than implementing features.
-
-It also requires handling:
-
-- Android build configuration
-- Application IDs
-- Release configuration
-- Signing
-- Store requirements
-- Privacy requirements
-- Monetization configuration
-- Firebase configuration
-- Production API behavior
-- Application updates
-- Play Console releases
-
----
-
-# Debugging and Performance
-
-Production mobile development regularly requires investigating issues that are not visible from the UI alone.
-
-Areas worked on across the application portfolio include:
-
-- API failures
-- Authentication problems
-- Caching issues
-- State-management bugs
-- Rebuild behavior
-- Memory-related problems
-- Incorrect local state
-- Release-build issues
-- Firebase integration problems
-- Notification behavior
-- Monetization behavior
-
-The architecture helps isolate these problems.
-
-For example:
-
-```text
-UI problem
-   ↓
-Check ViewModel state
-   ↓
-Check domain result
-   ↓
-Check repository
-   ↓
-Check local cache
-   ↓
-Check network request
-   ↓
-Check backend response
-```
-
-This makes debugging more systematic than placing API calls and business rules directly inside widgets.
-
----
-
-# Engineering Trade-offs
-
-Architecture is a set of trade-offs rather than a collection of universally correct rules.
-
-Several decisions in this project reflect that principle.
-
-## Provider vs. other state-management patterns
-
-Provider provides a relatively low-ceremony approach for the current architecture.
-
-The trade-off is that complex asynchronous workflows can require more discipline around ViewModels and state transitions.
-
-## Hive vs. a server-only data model
-
-Local persistence increases application complexity because data synchronization and invalidation need to be considered.
-
-The benefit is improved offline behavior and faster access to previously retrieved information.
-
-## WordPress REST as a content backend
-
-WordPress provides a practical content-management workflow for a large educational catalog.
-
-The trade-off is that a general-purpose CMS does not provide all the guarantees or domain modeling capabilities of a purpose-built learning backend.
-
-The architecture therefore isolates WordPress behind data-layer contracts rather than allowing WordPress-specific assumptions to spread through the application.
-
-## Shared engine vs. independent applications
-
-A shared engine reduces duplicated engineering effort.
-
-The trade-off is that a change to shared functionality can affect multiple applications.
-
-This makes regression testing, configuration discipline, and controlled releases important.
-
----
-
-# What I Would Improve Next
-
-The platform is an evolving production codebase rather than a finished architectural exercise.
-
-Areas that can continue to improve include:
-
-- Completing legacy-to-feature-first migration
-- Increasing automated test coverage
-- Further isolating infrastructure dependencies
-- Improving error/result modeling
-- Strengthening dependency injection
-- Improving CI/CD automation
-- Improving observability
-- Refining offline synchronization
-- Improving modularity between shared and product-specific code
-- Evaluating state-management patterns as feature complexity grows
-
-These improvements should be evaluated against actual product requirements rather than introduced simply for architectural fashion.
-
----
-
-# Getting Started
-
-## Requirements
-
-The project is based on a modern Flutter/Dart environment.
-
-Recommended requirements for the current codebase include:
-
-- Flutter stable
-- Dart version compatible with the project SDK constraints
-- Android Studio or equivalent Android tooling
-- Xcode for iOS development where applicable
-- Firebase configuration
-- Access to the required backend environment
-- Required build-time configuration values
-
-Always use the SDK constraints defined by the project's `pubspec.yaml` as the authoritative version requirement.
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/muhammadsaadbloom/<repository-name>.git
-cd <repository-name>
-```
-
-Install dependencies:
-
-```bash
-flutter pub get
-```
-
-Configure Firebase if required:
-
-```bash
-dart pub global activate flutterfire_cli
-flutterfire configure
-```
-
-Generate required code:
-
-```bash
-dart run build_runner build --delete-conflicting-outputs
-```
-
-Run the application:
-
-```bash
-flutter run
-```
-
-Production configuration is intentionally excluded from this public case study.
-
----
-
-# Code Generation
-
-Hive adapters and other generated files should not be manually edited.
-
-Generate code with:
-
-```bash
-dart run build_runner build --delete-conflicting-outputs
-```
-
-During active development:
-
-```bash
-dart run build_runner watch --delete-conflicting-outputs
-```
-
-Whenever a Hive model changes, generated adapters should be regenerated before testing the application.
-
----
-
-# Repository Design Principles
-
-The platform follows a few core principles:
-
-```text
-Reusable over duplicated
-
-Explicit dependencies over hidden dependencies
-
-Domain rules over widget-level business logic
-
-Configuration over hardcoded subject behavior
-
-Cache-aware over network-dependent
-
-Production behavior over demo behavior
-
-Documented technical debt over hidden technical debt
-```
-
-These principles guide the ongoing evolution of the project.
-
----
-
-# Technology Stack
+## Technology Stack
 
 | Category | Technology |
 |---|---|
-| Mobile Framework | Flutter |
+| Mobile framework | Flutter |
 | Language | Dart |
-| State Management | Provider / ChangeNotifier |
-| Architecture | Clean Architecture |
-| Presentation Pattern | MVVM-style ViewModels |
-| Networking | Dio |
-| APIs | REST / JSON |
-| Content Backend | WordPress REST API |
-| Local Storage | Hive CE |
-| Push Notifications | Firebase Cloud Messaging |
-| Local Notifications | Local notification infrastructure |
-| Crash Monitoring | Firebase Crashlytics |
-| Analytics | Firebase Analytics |
-| Authentication | Firebase / application-specific authentication |
+| Architecture | Clean Architecture, feature-first |
+| Presentation pattern | MVVM-style ViewModels |
+| State management | Provider / ChangeNotifier |
+| Networking | Dio · REST / JSON |
+| Content backend | WordPress REST API |
+| Local storage | Hive CE (offline-first) |
 | AI | Gateway-mediated AI services |
+| Push notifications | Firebase Cloud Messaging |
+| Local notifications | Local notification infrastructure |
+| Crash monitoring | Firebase Crashlytics |
+| Analytics | Firebase Analytics |
+| Authentication | Firebase / application-specific auth |
 | Subscriptions | RevenueCat |
-| Advertising | AdMob / configured mediation |
-| Version Control | Git / GitHub |
+| Advertising | AdMob |
+| Code generation | `build_runner` (Hive adapters) |
+| Version control | Git / GitHub |
 | Distribution | Google Play Console |
-| Code Generation | build_runner / generated Hive adapters |
 
----
+## Portfolio Evidence
 
-# Portfolio Evidence
+The strongest evidence for this platform is not an architecture diagram — it is a portfolio of real applications distributed through Google Play, spanning nursing, pharmacology, biology, anatomy & physiology, chemistry, computer science, data science, business, finance & accounting, economics, mathematics, psychology, philosophy, workplace skills, and other educational subjects — including a flagship app with **1M+ downloads**.
 
-The strongest evidence for this project is not the architecture diagram alone.
+A typical portfolio project demonstrates building a screen, a form, an API call, a Firebase feature. This platform demonstrates a harder problem:
 
-The platform has been used to build and maintain a portfolio of real applications distributed through Google Play.
+> **How do you maintain one reusable mobile product across many applications without duplicating the entire engineering stack?**
 
-The portfolio includes applications for:
+That problem exercises architecture, configuration design, abstraction, data ownership, caching, offline behavior, state management, monetization, security, AI integration, notifications, testing, technical-debt management, production releases, and long-term maintenance — the full surface of professional mobile engineering.
 
-- Nursing
-- Pharmacology
-- Biology
-- Anatomy and Physiology
-- Chemistry
-- Computer Science
-- Data Science
-- Business
-- Finance and Accounting
-- Economics
-- Mathematics
-- Psychology
-- Philosophy
-- Workplace skills
-- Other educational subjects
+## About the Developer
 
-A flagship educational application has achieved more than 1M downloads on Google Play.
+### Muhammad Saad
 
-The portfolio demonstrates the practical use of the architecture across multiple products rather than only a single sample application.
+**Flutter Mobile Developer · Founder, Bloom Code Studio · Pakistan**
 
----
+3+ years of hands-on Flutter development. I have independently designed, built, maintained, and published **50+ production Android applications**, including a flagship educational app with **1M+ Google Play downloads** and thousands of ratings.
 
-# Why This Repository Matters as a Case Study
+My focus areas:
 
-A typical Flutter portfolio project can demonstrate that someone knows how to build:
+- Flutter & Dart application development
+- Mobile architecture (Clean Architecture, feature-first, white-label/multi-product)
+- Provider / MVVM state management
+- REST APIs, including WordPress REST content backends
+- Firebase (Messaging, Crashlytics, Analytics, Authentication)
+- Hive and offline-first storage design
+- AI-powered product features with secure gateway integration
+- Monetization (RevenueCat, AdMob) and Google Play publishing
+- Production debugging, performance, and long-term maintenance
 
-```text
-A screen
-A form
-An API call
-A Firebase feature
-A navigation flow
-```
+I have taken applications from first commit through release and continued maintenance — including the parts of mobile development that happen *after* the initial UI: store compliance, crash triage, monetization tuning, and evolving a shared codebase without breaking shipped products.
 
-Bloom demonstrates a different problem:
+**GitHub:** [github.com/muhammadsaadbloom](https://github.com/muhammadsaadbloom)
+
+> Recruiters and collaborators: this repository is the best single overview of how I work. The architecture, trade-offs, and lessons documented here reflect how I approach production Flutter engineering.
+
+## Project Status
+
+**Active production platform.** The architecture and feature set continue to evolve as new educational applications are developed, existing applications are maintained, and production requirements change.
 
 ```text
-How do you maintain a reusable mobile product
-across many applications without duplicating
-the entire engineering stack?
+Build → Release → Observe → Debug → Refactor → Reuse → Scale across products
 ```
 
-That problem introduces concerns around:
-
-- Architecture
-- Configuration
-- Abstraction
-- Data ownership
-- Caching
-- Offline behavior
-- State management
-- Monetization
-- Security
-- AI integration
-- Notifications
-- Testing
-- Technical debt
-- Production releases
-- Long-term maintenance
-
-That is the reason this repository is presented as an engineering case study rather than simply a collection of Flutter screens.
-
----
-
-# About the Developer
-
-## Muhammad Saad
-
-Flutter Mobile Developer and Founder of Bloom Code Studio.
-
-I have 3+ years of hands-on Flutter development experience and have independently designed, built, maintained, and published 50+ production Android applications.
-
-My work focuses primarily on:
-
-- Flutter
-- Dart
-- Mobile application architecture
-- Provider and MVVM-style state management
-- Clean Architecture
-- REST APIs
-- WordPress REST APIs
-- Firebase
-- Hive and offline-first storage
-- AI-powered application features
-- Monetization
-- Google Play publishing
-- Debugging and production maintenance
-
-I have taken applications from development through release and continued maintenance, which has given me experience with the parts of mobile development that happen after the initial UI implementation.
-
-The Bloom portfolio includes a flagship educational application with 1M+ Google Play downloads and thousands of ratings.
-
-My current focus is continuing to improve as a professional Flutter engineer through production work, stronger engineering practices, collaboration, and increasingly maintainable application architecture.
-
----
-
-# GitHub
-
-https://github.com/muhammadsaadbloom
-
----
-
-# Engineering Perspective
-
-The platform is not intended to demonstrate that every architectural decision is final.
-
-It demonstrates an ongoing engineering process:
-
-```text
-Build
-  ↓
-Release
-  ↓
-Observe
-  ↓
-Debug
-  ↓
-Refactor
-  ↓
-Reuse
-  ↓
-Scale Across Products
-```
-
-The architecture has evolved in response to real product requirements, rather than being designed only as a theoretical sample project.
-
-That distinction is important to this case study: the repository represents production-oriented Flutter development, including the constraints and technical debt that naturally accompany a growing application portfolio.
-
----
-
-# Project Status
-
-Active production platform.
-
-The architecture and feature set continue to evolve as new educational applications are developed, existing applications are maintained, and production requirements change.
-
----
-
-# License
+## License
 
 MIT License, where applicable to the source code contained in this repository.
 
